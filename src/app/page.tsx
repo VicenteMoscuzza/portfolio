@@ -57,6 +57,23 @@ const projects: Project[] = [
     badge: "🎓 Proyecto final · UTN FRLP",
   },
   {
+    title: "Simulación IIoT: Polling vs Sparkplug B",
+    description:
+      "Banco de pruebas en Docker que compara el polling Modbus de un SCADA clásico con un edge gateway que publica Sparkplug B sobre MQTT, midiendo tráfico, latencia y pérdida de datos ante fallas.",
+    details:
+      "Simula una planta industrial completa: un PLC Modbus TCP, un edge gateway que publica por excepción con buffer store-and-forward, un broker MQTT y una ingesta a InfluxDB con dashboards en Grafana. Con tc/netem degradé y corté el enlace WAN para medir cinco escenarios, desde el tráfico base hasta la caída del gateway.",
+    highlights: [
+      "Hasta 98 % menos tráfico WAN que el polling, con un punto de cruce medido cerca del 12 % de variables cambiando",
+      "Detección de pérdidas y duplicados sin fuente externa: cada tag del PLC es un contador",
+      "Store-and-forward en SQLite: cortes de 10 min sin perder datos",
+      "Versión v2 con un único mecanismo de reintento: de 2578 duplicados a 0",
+    ],
+    techs: ["Python", "Docker", "MQTT", "Sparkplug B", "Modbus TCP", "InfluxDB", "Grafana"],
+    image: "/si40-arquitectura.svg",
+    repo: "https://github.com/VicenteMoscuzza/simulacion_SI40",
+    badge: "🧪 Trabajo práctico · individual",
+  },
+  {
     title: "NutriGym",
     description:
       "Plataforma completa de gestión de rutinas y dietas para gimnasios personalizadas, según preferencias del usuario, con roles de administrador y usuario final.",
