@@ -37,6 +37,8 @@ type Project = {
   /** Texto extra que se despliega con "Ver más" */
   details?: string
   highlights?: string[]
+  /** Diagrama en /public que se muestra dentro de "Ver más" */
+  diagram?: string
 }
 
 const projects: Project[] = [
@@ -90,7 +92,8 @@ const projects: Project[] = [
     ],
     featured: true,
     techs: ["Java", "Spring Boot", "Angular", "PostgreSQL", "Mercado Pago", "Docker", "GitHub Actions"],
-    image: "/sportpass-arquitectura.svg",
+    video: "/sportpass-demo.webm",
+    diagram: "/sportpass-arquitectura.svg",
     repo: "https://github.com/VicenteMoscuzza/sportpass",
     demo: "https://sportpass-vm.vercel.app/",
     badge: "🚀 Proyecto personal · en producción",
@@ -338,8 +341,13 @@ export default function Portfolio() {
                   <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
                     {project.description}
                   </p>
-                  {(project.details || project.highlights) && (
-                    <ProjectDetails details={project.details} highlights={project.highlights} />
+                  {(project.details || project.highlights || project.diagram) && (
+                    <ProjectDetails
+                      details={project.details}
+                      highlights={project.highlights}
+                      diagram={project.diagram}
+                      diagramAlt={`Arquitectura de ${project.title}`}
+                    />
                   )}
                   <div className="flex flex-wrap gap-1">
                     {project.techs.map((tech) => (

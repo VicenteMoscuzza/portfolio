@@ -6,10 +6,13 @@ import { useId, useState } from "react"
 type ProjectDetailsProps = {
   details?: string
   highlights?: string[]
+  /** Ruta de un diagrama en /public, que se muestra al desplegar */
+  diagram?: string
+  diagramAlt?: string
 }
 
 // Texto extra del proyecto que se despliega con "Ver más"
-export function ProjectDetails({ details, highlights }: ProjectDetailsProps) {
+export function ProjectDetails({ details, highlights, diagram, diagramAlt }: ProjectDetailsProps) {
   const [open, setOpen] = useState(false)
   const id = useId()
 
@@ -32,6 +35,17 @@ export function ProjectDetails({ details, highlights }: ProjectDetailsProps) {
                 </li>
               ))}
             </ul>
+          )}
+          {diagram && (
+            // En la card el diagrama queda chico: el clic lo abre en tamaño completo
+            <a href={diagram} target="_blank" rel="noopener noreferrer" className="block mb-3" title="Ver el diagrama completo">
+              <img
+                src={diagram}
+                alt={diagramAlt ?? "Diagrama de arquitectura"}
+                loading="lazy"
+                className="w-full h-auto rounded border border-border"
+              />
+            </a>
           )}
         </div>
       </div>
