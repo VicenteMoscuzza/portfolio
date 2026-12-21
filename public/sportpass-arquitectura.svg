@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a1a1aa"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0b0b0c"/>
+
+  <!-- Título -->
+  <text x="64" y="72" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="18" fill="#71717a" letter-spacing="2">VENTA DE ENTRADAS · ANGULAR + SPRING BOOT</text>
+  <text x="64" y="112" font-size="34" font-weight="700" fill="#fafafa">SportPass: compra, pago y control de ingreso</text>
+
+  <!-- Cliente -->
+  <g font-size="16" fill="#a1a1aa" text-anchor="middle">
+    <rect x="64" y="160" width="300" height="130" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="214" y="205" font-size="21" font-weight="600" fill="#fafafa">Angular 20</text>
+    <text x="214" y="235">Vercel</text>
+    <text x="214" y="260">mapa de zonas y asientos</text>
+
+    <rect x="64" y="350" width="300" height="130" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="214" y="395" font-size="21" font-weight="600" fill="#fafafa">Control de ingreso</text>
+    <text x="214" y="425">cámara del celular</text>
+    <text x="214" y="450">escanea el QR (staff)</text>
+  </g>
+
+  <!-- API -->
+  <rect x="560" y="160" width="380" height="320" rx="12" fill="#18181b" stroke="#22c55e" stroke-width="2"/>
+  <g font-size="16" fill="#a1a1aa">
+    <text x="750" y="205" font-size="21" font-weight="600" fill="#fafafa" text-anchor="middle">Spring Boot 3.5</text>
+    <text x="750" y="235" text-anchor="middle">Render · Docker</text>
+    <line x1="592" y1="258" x2="908" y2="258" stroke="#27272a" stroke-width="2"/>
+    <text x="596" y="292">· JWT en cookie HttpOnly</text>
+    <text x="596" y="324">· reserva con lock pesimista</text>
+    <text x="596" y="356">· job: expira reservas vencidas</text>
+    <text x="596" y="388">· un QR por entrada (ZXing)</text>
+    <text x="596" y="420">· mails asíncronos tras el commit</text>
+    <text x="596" y="452">· roles: usuario · staff · admin</text>
+  </g>
+
+  <line x1="364" y1="225" x2="556" y2="225" stroke="#a1a1aa" stroke-width="2" marker-end="url(#a)"/>
+  <text x="460" y="210" font-size="15" fill="#a1a1aa" text-anchor="middle">/api/* (mismo sitio)</text>
+  <line x1="364" y1="415" x2="556" y2="415" stroke="#a1a1aa" stroke-width="2" marker-end="url(#a)"/>
+  <text x="460" y="400" font-size="15" fill="#a1a1aa" text-anchor="middle">valida la entrada</text>
+
+  <!-- Servicios externos -->
+  <g font-size="16" fill="#a1a1aa" text-anchor="middle">
+    <rect x="1180" y="160" width="356" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="1358" y="198" font-size="21" font-weight="600" fill="#fafafa">Mercado Pago</text>
+    <text x="1358" y="226">checkout + webhook</text>
+
+    <rect x="1180" y="275" width="356" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="1358" y="313" font-size="21" font-weight="600" fill="#fafafa">Brevo</text>
+    <text x="1358" y="341">mail con las entradas y sus QR</text>
+
+    <rect x="1180" y="390" width="356" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="1358" y="428" font-size="21" font-weight="600" fill="#fafafa">PostgreSQL 16</text>
+    <text x="1358" y="456">Supabase · migraciones Flyway</text>
+  </g>
+  <line x1="944" y1="205" x2="1176" y2="205" stroke="#a1a1aa" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1060" y="190" font-size="15" fill="#a1a1aa" text-anchor="middle">pago · webhook</text>
+  <line x1="940" y1="320" x2="1176" y2="320" stroke="#a1a1aa" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1060" y="305" font-size="15" fill="#a1a1aa" text-anchor="middle">SMTP :2525</text>
+  <line x1="940" y1="435" x2="1176" y2="435" stroke="#a1a1aa" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1060" y="420" font-size="15" fill="#a1a1aa" text-anchor="middle">JPA · JDBC</text>
+
+  <!-- Pipeline DevSecOps -->
+  <rect x="64" y="530" width="1472" height="320" rx="16" fill="none" stroke="#27272a" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="88" y="564" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#71717a" letter-spacing="2">PIPELINE DEVSECOPS · GITHUB ACTIONS · CADA PR A MAIN</text>
+
+  <g font-size="15" fill="#a1a1aa" text-anchor="middle">
+    <rect x="96" y="595" width="180" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="186" y="633" font-size="20" font-weight="600" fill="#fafafa">Gitleaks</text>
+    <text x="186" y="660">secretos</text>
+
+    <rect x="290" y="595" width="180" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="380" y="633" font-size="20" font-weight="600" fill="#fafafa">Semgrep</text>
+    <text x="380" y="660">SAST</text>
+
+    <rect x="484" y="595" width="180" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="574" y="633" font-size="20" font-weight="600" fill="#fafafa">Trivy</text>
+    <text x="574" y="660">SCA · imagen Docker</text>
+
+    <rect x="678" y="595" width="180" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="768" y="633" font-size="20" font-weight="600" fill="#fafafa">Build + tests</text>
+    <text x="768" y="660">Maven · Angular</text>
+
+    <rect x="872" y="595" width="180" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="962" y="633" font-size="20" font-weight="600" fill="#fafafa">OWASP ZAP</text>
+    <text x="962" y="660">DAST con sesión</text>
+
+    <rect x="1110" y="595" width="180" height="90" rx="12" fill="#18181b" stroke="#22c55e" stroke-width="2"/>
+    <text x="1200" y="633" font-size="20" font-weight="600" fill="#fafafa">Security gate</text>
+    <text x="1200" y="660">bloquea el merge</text>
+
+    <rect x="1340" y="595" width="164" height="90" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <text x="1422" y="633" font-size="20" font-weight="600" fill="#fafafa">Deploy</text>
+    <text x="1422" y="660">Render</text>
+  </g>
+
+  <!-- Bus hacia el gate -->
+  <g stroke="#a1a1aa" stroke-width="2" fill="none">
+    <line x1="186" y1="685" x2="186" y2="715"/>
+    <line x1="380" y1="685" x2="380" y2="715"/>
+    <line x1="574" y1="685" x2="574" y2="715"/>
+    <line x1="768" y1="685" x2="768" y2="715"/>
+    <line x1="962" y1="685" x2="962" y2="715"/>
+    <polyline points="186,715 1200,715 1200,689" marker-end="url(#a)"/>
+  </g>
+  <line x1="1290" y1="640" x2="1336" y2="640" stroke="#22c55e" stroke-width="3" marker-end="url(#ag)"/>
+
+  <!-- Resultado -->
+  <text x="96" y="790" font-size="19" fill="#d4d4d8">Primer escaneo, sobre la imagen que ya estaba en producción:</text>
+  <text x="96" y="826" font-size="30" font-weight="700" fill="#fafafa">13 CRITICAL · 49 HIGH <tspan fill="#71717a">→</tspan> <tspan fill="#22c55e">0 · 0</tspan></text>
+  <text x="1504" y="790" font-size="17" fill="#71717a" text-anchor="end">Actions fijadas por SHA · excepciones con vencimiento</text>
+  <text x="1504" y="818" font-size="17" fill="#71717a" text-anchor="end">escaneo semanal aunque el código no cambie</text>
+</svg>

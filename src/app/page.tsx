@@ -15,7 +15,7 @@ import { ProjectDetails } from "./components/project-details"
 import { ProjectVideo } from "./components/project-video"
 import { SpotlightCard } from "./components/spotlight-card"
 
-const frontendTechs = ["html", "css", "react", "next.js", "tailwind", "svelte"]
+const frontendTechs = ["html", "css", "react", "next.js", "angular", "tailwind", "svelte"]
 const backendTechs = ["c", "javascript", "typescript", "node.js", "python", "postgresql", "mysql", "sequelize", "typeorm", "django", "fastapi", "strapi", "expressjs", "java", "springboot"]
 const extraTechs = ["docker", "git", "azure", "aws", "vercel", "supabase"]
 
@@ -29,6 +29,8 @@ type Project = {
   video?: string
   /** Link al repositorio (se muestra como botón "Ver código") */
   repo?: string
+  /** Link al sitio desplegado (se muestra como botón "Ver demo", sin volver link toda la card) */
+  demo?: string
   badge?: string
   /** Card un poco más ancha en pantallas grandes */
   featured?: boolean
@@ -72,6 +74,26 @@ const projects: Project[] = [
     image: "/si40-arquitectura.svg",
     repo: "https://github.com/VicenteMoscuzza/simulacion_SI40",
     badge: "🧪 Trabajo práctico · individual",
+  },
+  {
+    title: "SportPass",
+    description:
+      "Plataforma de venta de entradas para eventos deportivos: elegís el asiento en el mapa del estadio, pagás con Mercado Pago, recibís las entradas con QR por mail y en la puerta se validan escaneándolas con el celular.",
+    details:
+      "Backend en Spring Boot y frontend en Angular, desplegados en Render y Vercel con la base en Supabase. Cada pull request pasa por un pipeline DevSecOps en GitHub Actions (secretos, SAST, SCA y DAST) y Render solo despliega si queda en verde. En su primer escaneo frenó la imagen que ya estaba en producción: el SDK de Mercado Pago metía Maven entero en el jar, con Text4Shell incluido.",
+    highlights: [
+      "Pipeline DevSecOps con Gitleaks, Semgrep, Trivy y OWASP ZAP autenticado: de 13 CVEs críticos y 49 altos a 0",
+      "Checkout con Mercado Pago y webhook idempotente; si el webhook no llega, un job consulta el pago antes de liberar la reserva",
+      "Control de ingreso: el staff escanea el QR con la cámara y el backend rechaza entradas ya usadas o de otro evento",
+      "Asientos reservados con lock pesimista, para que dos personas no compren el mismo lugar",
+      "Mails transaccionales con Brevo, enviados de forma asíncrona solo después de confirmar el pago",
+    ],
+    featured: true,
+    techs: ["Java", "Spring Boot", "Angular", "PostgreSQL", "Mercado Pago", "Docker", "GitHub Actions"],
+    image: "/sportpass-arquitectura.svg",
+    repo: "https://github.com/VicenteMoscuzza/sportpass",
+    demo: "https://sportpass-vm.vercel.app/",
+    badge: "🚀 Proyecto personal · en producción",
   },
   {
     title: "NutriGym",
@@ -286,16 +308,31 @@ export default function Portfolio() {
                     {wholeCardIsLink && (
                       <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[color,translate] shrink-0" />
                     )}
-                    {project.repo && (
-                      <a
-                        href={project.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border rounded-md text-xs font-medium hover:bg-secondary transition-colors shrink-0"
-                      >
-                        <Github className="w-3.5 h-3.5" />
-                        Ver código
-                      </a>
+                    {(project.demo || project.repo) && (
+                      <div className="flex flex-wrap justify-end gap-2 shrink-0">
+                        {project.demo && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border rounded-md text-xs font-medium hover:bg-secondary transition-colors"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            Ver demo
+                          </a>
+                        )}
+                        {project.repo && (
+                          <a
+                            href={project.repo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border rounded-md text-xs font-medium hover:bg-secondary transition-colors"
+                          >
+                            <Github className="w-3.5 h-3.5" />
+                            Ver código
+                          </a>
+                        )}
+                      </div>
                     )}
                   </div>
                   <p className="text-sm text-muted-foreground mb-4 leading-relaxed">

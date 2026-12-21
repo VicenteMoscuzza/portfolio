@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import type { IconType } from "react-icons"
-import { SiFastapi, SiTypeorm } from "react-icons/si"
+import { SiAngular, SiFastapi, SiTypeorm } from "react-icons/si"
 
 // Tecnologías sin PNG en /public: se dibuja el logo de react-icons con su color de marca
 const SVG_LOGOS: Record<string, { Icon: IconType; color: string }> = {
+  angular: { Icon: SiAngular, color: "#DD0031" },
   typeorm: { Icon: SiTypeorm, color: "#FE0803" },
   fastapi: { Icon: SiFastapi, color: "#009688" },
 }
