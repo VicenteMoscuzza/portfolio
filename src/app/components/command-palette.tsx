@@ -3,6 +3,7 @@
 import { Command } from "cmdk"
 import { useLenis } from "lenis/react"
 import {
+  Award,
   Briefcase,
   Copy,
   Download,
@@ -28,6 +29,7 @@ const sections = [
   { id: "about", label: "Sobre mí", icon: User },
   { id: "experience", label: "Experiencia", icon: Briefcase },
   { id: "projects", label: "Proyectos", icon: FolderGit2 },
+  { id: "certificates", label: "Certificaciones", icon: Award },
   { id: "contact", label: "Contacto", icon: Mail },
 ]
 

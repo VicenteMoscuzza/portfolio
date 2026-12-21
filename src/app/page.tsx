@@ -107,6 +107,47 @@ const projects: Project[] = [
   },
 ]
 
+type Certificate = {
+  title: string
+  issuer: string
+  /** Fecha legible, ej. "Diciembre 2026" */
+  date: string
+  /** Dato corto debajo del título, ej. "Bootcamp · +18 horas" */
+  detail?: string
+  /** Miniatura en /public */
+  image: string
+  /** PDF del certificado en /public */
+  pdf: string
+}
+
+// Del más reciente al más viejo
+const certificates: Certificate[] = [
+  {
+    title: "Bootcamp fundamentos de AWS",
+    issuer: "Código Facilito",
+    date: "Diciembre 2026",
+    detail: "Bootcamp · +18 horas de clases",
+    image: "/certificados/aws-fundamentos.webp",
+    pdf: "/certificados/aws-fundamentos.pdf",
+  },
+  {
+    title: "Ciberseguridad estratégica: defiende tu futuro digital",
+    issuer: "Coderhouse",
+    date: "Diciembre 2026",
+    detail: "Workshop",
+    image: "/certificados/ciberseguridad-estrategica.webp",
+    pdf: "/certificados/ciberseguridad-estrategica.pdf",
+  },
+  {
+    title: "Ciberseguridad práctica: desafía a los hackers",
+    issuer: "Coderhouse",
+    date: "Diciembre 2026",
+    detail: "Workshop",
+    image: "/certificados/ciberseguridad-practica.webp",
+    pdf: "/certificados/ciberseguridad-practica.pdf",
+  },
+]
+
 export default function Portfolio() {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
@@ -134,6 +175,9 @@ export default function Portfolio() {
               </a>
               <a href="#projects" className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium">
                 Proyectos
+              </a>
+              <a href="#certificates" className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium">
+                Certificaciones
               </a>
               <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium">
                 Contacto
@@ -382,6 +426,48 @@ export default function Portfolio() {
                 </Reveal>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Certificates Section */}
+      <section id="certificates" className="section-padding">
+        <div className="container-max">
+          <Reveal>
+            <h3 className="text-2xl sm:text-3xl font-bold mb-8 sm:mb-12">Certificaciones</h3>
+          </Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {certificates.map((cert, index) => (
+              <Reveal key={cert.pdf} delay={index * 0.1} className="h-full">
+                <SpotlightCard>
+                  <a
+                    href={cert.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block h-full p-4 sm:p-6"
+                  >
+                    <div className="aspect-[3/2] overflow-hidden rounded mb-4 shadow-md bg-secondary">
+                      <img
+                        src={cert.image}
+                        alt={`Certificado: ${cert.title}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <p className="text-xs font-mono text-muted-foreground mb-2">
+                      {cert.issuer} · {cert.date}
+                    </p>
+                    <div className="flex items-start justify-between gap-4 mb-2">
+                      <h5 className="font-semibold underline-offset-4 decoration-foreground/30 group-hover:underline">
+                        {cert.title}
+                      </h5>
+                      <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[color,translate] shrink-0" />
+                    </div>
+                    {cert.detail && <p className="text-sm text-muted-foreground">{cert.detail}</p>}
+                  </a>
+                </SpotlightCard>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
